@@ -1,35 +1,124 @@
+{/* 
+  Erős István, 
+  2026-11-26,
+  II-N
+  */}
+
 import { StatusBar } from 'expo-status-bar';
+import React from 'react';
 import { 
+  Button,
+  Image,
+  ScrollView,
   StyleSheet, 
   Text, 
   TextInput, 
-  View 
+  View
 } from 'react-native';
 
 export default function App() {
+
+  const [content, setContent] = React.useState('alma')
+  const [password, setPassword] = React.useState('')
+
+  function csinal() {
+    console.log('Működik...')
+    setContent('körte')
+  }
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container}>
       
       <View style={styles.header}>
         <Text style={styles.headerText}>Fejrész</Text>
       </View>
       <View style={styles.body}>
         <Text style={styles.bodyText}>
-          Törzs
+          {content}  {password}
         </Text>
 
         <View>
-          <Text>Név</Text>
+          <Text style={styles.bodyText}>Név</Text>
           <TextInput 
             style={styles.input}
+            onChangeText={text => setContent(text)}
           />
         </View>
-     
+        <View>
+          <Text style={styles.bodyText}>Jelszó</Text>
+          <TextInput 
+            style={styles.input}
+            secureTextEntry={true}
+            onChangeText={text => setPassword(text)}
+          />
+        </View>
+
+
+
+        <Button 
+          title="Mehet"
+          onPress={csinal}
+        />
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Image 
+          source={require('./assets/icon.png')}
+          style={{width: 100, height: 100,}}
+        />
+
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Image 
+          source={{
+            width: 300,
+            height: 200,
+            uri: "https://picsum.photos/200/300",
+          }}
+        />
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+        <Text style={styles.bodyText}>
+          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Nesciunt doloribus ullam, quasi perferendis corporis ad accusantium fugit enim ratione quos eum et harum numquam quae inventore, maiores blanditiis! Mollitia, possimus.
+        </Text>
+
+
+
       </View>
 
       <StatusBar style="auto" />
 
-    </View>
+    </ScrollView>
     
   );
 }
@@ -38,8 +127,8 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: '#0f0',
-    alignItems: 'center',
-    justifyContent: 'center',
+    // alignItems: 'center',
+    // justifyContent: 'center',
   },
   header: {
     backgroundColor: 'lightgreen',
@@ -56,6 +145,7 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: 'yellow',
     width: '100%',
+    alignItems: 'center',
   },
   bodyText: {
     fontSize: 24,
@@ -63,5 +153,9 @@ const styles = StyleSheet.create({
   input: {
     backgroundColor: 'white',
     width: '90%',
+    // margin: 'auto',
+    height: 30,
+    fontSize: 28,
+    marginBottom: 5,
   },
 });
